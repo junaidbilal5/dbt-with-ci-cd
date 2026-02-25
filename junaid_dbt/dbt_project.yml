@@ -42,3 +42,26 @@ models:
     #The most specific config always takes precedence. This generally follows the order above: an in-file config() block --> properties defined in a .yml file --> config defined in the project file.
     bronze:
       +materialized: table   #this is configration and we can write it on multiple palae/areas
+      schema: bronze
+    silver:
+      +materialized: table # we define the schema in project level but we can add it in properties file as well
+      schema: silver
+    gold:
+      +materialized: table
+      schema: gold
+
+
+
+
+#this is called noted selection in dbt to run the specific models
+# dbt run --select "models/bronze/";
+#dbt run --select "bronze_dim_date bronze_dim_store"
+
+#data test in dbt and packages
+# help to write the code in template and validate data
+#like, null duplicate
+# multiple test exit in dbt 
+# there is two main test,
+# generic test , that are mostly uses , not null, unique, relationships, accepted values
+# singular tests , that are user defined tests
+#best is add the test in properties file

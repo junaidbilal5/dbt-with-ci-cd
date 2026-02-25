@@ -1,12 +1,26 @@
 version: 2
 
 models:
-  - name: bronze_dim_date #  Must match the filename of a model -- including case sensitivity.
-    config:
-      materialized: view
+  - name: bronze_dim_store
+    columns:
+      - name: store_sk
+        tests:
+          - not_null
+          - unique
 
-  - name: bronze_dim_product
-    config:
-      materialized: view
-
-# this is the priority to run this file 
+      - name: store_name
+        tests:
+          - accepted_values:
+              values:
+                - MegaMart Manhattan
+                - MegaMart Brooklyn
+                - MegaMart Queens
+                - MegaMart Bronx
+                - MegaMart Staten Island
+                - SuperMart Manhattan
+                - SuperMart Brooklyn
+                - SuperMart Queens
+                - SuperMart Bronx
+                - SuperMart Staten Island
+              config:
+                severity: warn
