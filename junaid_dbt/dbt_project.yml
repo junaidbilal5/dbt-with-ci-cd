@@ -50,8 +50,9 @@ models:
       +materialized: table
       schema: gold
 
-
-
+seeds:
+  junaid_dbt:
+    +schema: bronze
 
 #this is called noted selection in dbt to run the specific models
 # dbt run --select "models/bronze/";
@@ -65,3 +66,4 @@ models:
 # generic test , that are mostly uses , not null, unique, relationships, accepted values
 # singular tests , that are user defined tests
 #best is add the test in properties file
+

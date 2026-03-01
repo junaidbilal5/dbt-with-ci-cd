@@ -1,26 +1,39 @@
 version: 2
 
 models:
-  - name: bronze_dim_store
+  - name: bronze_dim_date #  Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: view
+
+  - name: bronze_dim_product
+    config:
+      materialized: view
+
+# this is the priority to run this file 
+
+
+#there are two type of teest
+#we add test here, below is genaric test
+
+
+  - name: bronze_fact_sales
     columns:
-      - name: store_sk
+      - name: sales_id
         tests:
           - not_null
           - unique
 
-      - name: store_name
+      - name: unit_price
         tests:
-          - accepted_values:
-              values:
-                - MegaMart Manhattan
-                - MegaMart Brooklyn
-                - MegaMart Queens
-                - MegaMart Bronx
-                - MegaMart Staten Island
-                - SuperMart Manhattan
-                - SuperMart Brooklyn
-                - SuperMart Queens
-                - SuperMart Bronx
-                - SuperMart Staten Island
-              config:
-                severity: warn
+          - not_null
+
+  - name: bronze_dim_store
+    columns:
+      - name: country
+        data_test:
+          accepted_values: ['USA', 'Canada', 'Mexico']
+          config:
+            severity: warn
+
+#below is singler test, to test the busniess logic and kpi, check price less or grater
+
