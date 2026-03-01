@@ -10,3 +10,30 @@ models:
       materialized: view
 
 # this is the priority to run this file 
+
+
+#there are two type of teest
+#we add test here, below is genaric test
+
+
+  - name: bronze_fact_sales
+    columns:
+      - name: sales_id
+        tests:
+          - not_null
+          - unique
+
+      - name: unit_price
+        tests:
+          - not_null
+
+  - name: bronze_dim_store
+    columns:
+      - name: country
+        data_test:
+          accepted_values: ['USA', 'Canada', 'Mexico']
+          config:
+            severity: warn
+
+#below is singler test, to test the busniess logic and kpi, check price less or grater
+
