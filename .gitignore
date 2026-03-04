@@ -11,3 +11,4 @@ wheels/
 
 **/profiles.yml
 logs/
+junaid_dbt/profiles.yml
