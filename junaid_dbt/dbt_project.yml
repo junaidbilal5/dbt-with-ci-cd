@@ -67,3 +67,10 @@ seeds:
 # singular tests , that are user defined tests
 #best is add the test in properties file
 
+#jinja is templete , simmilar to html and it is temapling framework we can connect jinja with python and flaks application
+#jinja is more goot then comprehensive for loop
+#we can use for loop in sql using jinja, we use jinja to add programing at the 
+#top on sql
+
+
+#macro have to be defined in the project.
